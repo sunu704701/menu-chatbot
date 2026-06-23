@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맛비게이션 - AI 메뉴 추천 챗봇</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Left Sidebar: Desktop suggestions and Branding -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div class="brand-name-group">
+                    <span class="brand-name">맛비게이션</span>
+                    <span class="brand-sub">AI MENU CURATOR</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <h4 class="sidebar-title">💡 추천 키vel / 키워드</h4>
+                <div class="tag-container">
+                    <button class="tag-btn" data-msg="🌶️ 매콤하고 칼칼한 한식이 당겨! 추천해줘.">
+                        <i class="fa-solid fa-fire"></i> 🌶️ 매콤 칼칼 한식
+                    </button>
+                    <button class="tag-btn" data-msg="🥗 오늘 점심은 가볍고 건강하게 먹고 싶어. 다이어트 메뉴 추천해줘!">
+                        <i class="fa-solid fa-leaf"></i> 🥗 가벼운 웰빙식
+                    </button>
+                    <button class="tag-btn" data-msg="🍣 깔끔하고 정갈한 일식 요리 골라줘!">
+                        <i class="fa-solid fa-fish"></i> 🍣 깔끔 담백 일식
+                    </button>
+                    <button class="tag-btn" data-msg="🍰 기분 전환할 겸 엄청 달콤한 디저트랑 디저트 카페 메뉴 추천해줘!">
+                        <i class="fa-solid fa-cookie-bite"></i> 🍰 달콤한 디저트
+                    </button>
+                    <button class="tag-btn" data-msg="☕ 차분하게 기분 전환할 수 있는 차(Tea)나 카페 음료 추천해줘.">
+                        <i class="fa-solid fa-mug-hot"></i> ☕ 힐링 티타임
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                Cloudflare Workers AI<br>
+                &copy; 2026 맛비게이션 메뉴 챗봇
+            </div>
+        </aside>
+
+        <!-- Right Main Chat Area -->
+        <main class="chat-area">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="bot-avatar">
+                        🍲
+                        <div class="status-dot"></div>
+                    </div>
+                    <div class="bot-text-info">
+                        <h3>맛비게이션 AI</h3>
+                        <span class="bot-status"><i class="fa-solid fa-circle-check"></i> 오늘의 추천 준비 완료</span>
+                    </div>
+                </div>
+                <button id="clear-btn" class="clear-btn">
+                    <i class="fa-regular fa-trash-can"></i> 대화 초기화
+                </button>
+            </header>
+
+            <!-- Chat Messages Log -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome Message from Bot -->
+                <div class="message bot">
+                    <div class="msg-avatar">🍲</div>
+                    <div class="msg-bubble">안녕하세요! 오늘의 메뉴 선택을 도와드릴 AI 맛집 비서 <strong>맛비게이션</strong>입니다. 🍲✨
+
+"오늘 점심 뭐 먹지?", "비 오는 날 어울리는 국물 요리가 있을까?" 처럼 편하게 말씀해 주세요! 
+
+또는 왼쪽의 추천 키워드나 아래의 간편 칩을 누르시면 바로 추천이 시작됩니다. 😊</div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (Hidden by default) -->
+            <div class="chat-messages" style="display: none; padding: 0 30px; flex-grow: 0;" id="typing-container">
+                <div class="typing-container" id="typing-box" style="display: flex;">
+                    <div class="msg-avatar">🍲</div>
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Chips (Visible on mobile/responsive scroll) -->
+            <div class="quick-tags">
+                <button class="quick-tag-chip" data-msg="🌶️ 매콤하고 칼칼한 한식이 당겨! 추천해줘.">🌶️ 매콤 한식</button>
+                <button class="quick-tag-chip" data-msg="🥗 오늘 점심은 가볍고 건강하게 먹고 싶어. 다이어트 메뉴 추천해줘!">🥗 웰빙 식단</button>
+                <button class="quick-tag-chip" data-msg="🍣 깔끔하고 정갈한 일식 요리 골라줘!">🍣 깔끔 일식</button>
+                <button class="quick-tag-chip" data-msg="🍰 기분 전환할 겸 엄청 달콤한 디저트랑 디저트 카페 메뉴 추천해줘!">🍰 달콤 디저트</button>
+                <button class="quick-tag-chip" data-msg="🍜 뜨끈하고 깊은 국물 요리가 먹고 싶어.">🍜 뜨끈 국물</button>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <form class="chat-input-form" id="chat-form">
+                    <input type="text" id="chat-input" class="chat-input" placeholder="메시지를 입력하세요 (예: 비 오는 저녁 삼겹살 말고 어울리는 추천)..." autocomplete="off">
+                    <button type="submit" id="send-btn" class="send-btn" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
